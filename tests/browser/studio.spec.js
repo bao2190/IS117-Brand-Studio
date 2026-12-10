@@ -68,7 +68,12 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("Quantity")).toBeFocused();
+  // "Decrease quantity" is disabled at 1, so focus skips to the number.
+  await expect(page.getByLabel("Quantity", { exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Increase quantity" }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to bag", exact: true }),
@@ -80,7 +85,7 @@ test("keyboard: the skip link reaches main and the size controls work without a 
 test("positive: quantity updates the bag count and total", async ({ page }) => {
   await page.goto("/");
   await page.locator('input[name="size"][value="L"]').check();
-  await page.getByLabel("Quantity").fill("2");
+  await page.getByLabel("Quantity", { exact: true }).fill("2");
   await page.getByRole("button", { name: "Add to bag", exact: true }).click();
   await expect(page.locator("#bag-count")).toHaveText("2");
   await expect(page.locator("#bag-total")).toHaveText("Total: $56");
@@ -89,13 +94,37 @@ test("positive: quantity updates the bag count and total", async ({ page }) => {
   );
 });
 
+for (const route of ["/", "/b.html"]) {
+  test(`positive: − and + change the quantity within 1 to 10 (${route})`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const quantity = page.getByLabel("Quantity", { exact: true });
+    const plus = page.getByRole("button", { name: "Increase quantity" });
+    const minus = page.getByRole("button", { name: "Decrease quantity" });
+    await expect(quantity).toHaveValue("1");
+    await expect(minus).toBeDisabled();
+    await plus.click();
+    await plus.click();
+    await expect(quantity).toHaveValue("3");
+    await minus.click();
+    await expect(quantity).toHaveValue("2");
+    await quantity.fill("10");
+    await expect(plus).toBeDisabled();
+    await page.locator('input[name="size"][value="M"]').check();
+    await quantity.fill("2");
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await expect(page.locator("#bag-total")).toHaveText("Total: $56");
+  });
+}
+
 for (const bad of ["0", "11", "1.5", ""]) {
   test(`negative: quantity "${bad}" explains the problem and keeps the bag empty`, async ({
     page,
   }) => {
     await page.goto("/");
     await page.locator('input[name="size"][value="M"]').check();
-    await page.getByLabel("Quantity").fill(bad);
+    await page.getByLabel("Quantity", { exact: true }).fill(bad);
     await page.getByRole("button", { name: "Add to bag", exact: true }).click();
     await expect(page.locator("#quantity-error")).toBeVisible();
     await expect(page.locator("#bag-count")).toHaveText("0");
@@ -177,6 +206,7 @@ for (const route of [
   "/plan.html",
   "/b.html",
   "/build.html",
+  "/improve.html",
   "/studio.html",
 ]) {
   test(`page integrity and automated accessibility: ${route}`, async ({

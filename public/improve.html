@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Improve for The Forever Tee: a real classmate's test of the launch version, the change it led to, and their retry."
+    />
+    <title>Improve — The Forever Tee</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="The Forever Tee storefront home"
+        ><img
+          class="wordmark"
+          src="assets/logo.svg"
+          alt="The Forever Tee"
+          width="239"
+          height="64"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a
+        ><a class="nav-link" href="styleguide.html">Style guide</a
+        ><a class="nav-link" href="research.html">Research</a
+        ><a class="nav-link" href="plan.html">Plan</a
+        ><a class="nav-link" href="build.html">Build</a
+        ><a class="nav-link" href="improve.html" aria-current="page">Improve</a>
+      </nav>
+      <span class="micro-label">IMPROVE-001</span>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="improve-title">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Improve / Benjamin
+          Odhiambo / 10 December 2026
+        </p>
+        <h1 id="improve-title">A real tester,<br />one clear fix.</h1>
+        <p class="hero-summary">
+          A classmate tried the launch version without coaching. Their pause led
+          to one change, then they tried again.
+          <strong
+            >Their feedback is relayed by me; their name is left out.</strong
+          >
+        </p>
+      </section>
+
+      <nav class="page-subnav wrap" aria-label="Improve sections">
+        <a class="section-link" href="#links">01 Links</a
+        ><a class="section-link" href="#first-try">02 First try</a
+        ><a class="section-link" href="#fix">03 The fix</a
+        ><a class="section-link" href="#retry">04 Retry</a
+        ><a class="section-link" href="#checks">05 Checks</a>
+      </nav>
+
+      <section
+        id="links"
+        class="guide-section wrap"
+        aria-labelledby="links-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">01 / Links</span>
+          <h2 id="links-title">Where it lives.</h2>
+          <p>Both versions stay live.</p>
+        </div>
+        <div class="guide-content">
+          <ul class="check-list">
+            <li>
+              <a href="b.html"><strong>Version B, size first</strong></a> (the
+              launch choice, tested)
+            </li>
+            <li><a href="index.html">Version A, occasion first</a></li>
+            <li>
+              <a href="https://github.com/bao2190/IS117-Brand-Studio"
+                >Repository</a
+              >
+              and the
+              <a href="https://github.com/bao2190/IS117-Brand-Studio/issues/13"
+                >peer's issue #13</a
+              >
+            </li>
+            <li>
+              Earlier stages: <a href="research.html">Research</a>,
+              <a href="plan.html">Plan</a>, <a href="build.html">Build A/B</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="first-try"
+        class="guide-section wrap"
+        aria-labelledby="first-try-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">02 / First try</span>
+          <h2 id="first-try-title">Without coaching.</h2>
+          <p>Version B, 10 December 2026.</p>
+        </div>
+        <div class="guide-content">
+          <section
+            class="table-scroll"
+            aria-label="First try table"
+            tabindex="0"
+          >
+            <table class="research-table">
+              <caption>
+                The classmate's first attempt
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Completed</th>
+                  <td>
+                    Explained the offer, picked a size and quantity, placed a
+                    demo order, and found it after reloading.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Hesitation</th>
+                  <td>
+                    At quantity: they first thought the down arrow would
+                    increase the count up to 10, and had to take a moment to
+                    reconsider.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Suggestion</th>
+                  <td>
+                    Use plus and minus symbols instead of the arrows, for
+                    clarity.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <section id="fix" class="guide-section wrap" aria-labelledby="fix-title">
+        <div class="section-heading">
+          <span class="section-number">03 / The fix</span>
+          <h2 id="fix-title">− and +.</h2>
+          <p>Applied to both versions through the shared code.</p>
+        </div>
+        <div class="guide-content">
+          <ul class="check-list">
+            <li>
+              The number box's small arrows are replaced by large − and +
+              buttons on either side of the number.
+            </li>
+            <li>
+              − stops at 1 and + stops at 10; each greys out at its limit.
+              Typing still works, and 0, 11, 1.5 or blank still show “Choose a
+              whole number from 1 to 10.”
+            </li>
+            <li>
+              Screen readers hear “Decrease quantity” and “Increase quantity.”
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="retry"
+        class="guide-section wrap"
+        aria-labelledby="retry-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">04 / Retry</span>
+          <h2 id="retry-title">Same person,<br />same task.</h2>
+          <p>After the fix.</p>
+        </div>
+        <div class="guide-content">
+          <div class="research-callout">
+            <h3>Retry on Version B, after the fix</h3>
+            <p>
+              The same classmate repeated the whole task, without coaching:
+              explained the offer, picked a size and quantity with − and +,
+              placed a demo order and found it after reloading,
+              <strong>with no pauses</strong>. The saved reference and total
+              still matched after reloading (the values were not written down).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="checks"
+        class="guide-section wrap"
+        aria-labelledby="checks-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">05 / Checks</span>
+          <h2 id="checks-title">Still working.</h2>
+          <p>Phone layout, links, user stories, reference and total.</p>
+        </div>
+        <div class="guide-content">
+          <section
+            class="table-scroll"
+            aria-label="Final checks table"
+            tabindex="0"
+          >
+            <table class="research-table">
+              <caption>
+                Checks after the fix, 10 December 2026
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Phone layout</th>
+                  <td>
+                    375px no-overflow tests pass on all 8 pages; the − / +
+                    buttons and menu fit on one line at phone width (AI
+                    screenshot check).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Links</th>
+                  <td>
+                    The page-integrity test opens every internal link on all 8
+                    pages and finds no broken links or images.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">User stories</th>
+                  <td>
+                    Story 1 (pick a size), Story 2 (size first, tailored tip in
+                    B) and Story 3 (demo checkout and order history) are each
+                    covered by passing browser tests.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Reference and total</th>
+                  <td>
+                    Automated reload test passes in A and B; the classmate's
+                    retry order also matched after reloading.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prepared checks</th>
+                  <td>
+                    <code>npm run check</code>: format and lint pass, 7/7 server
+                    tests, 32/32 browser tests.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        The Forever Tee <span class="footer-separator"> / </span> IS117 Brand
+        Studio demo
+      </p>
+      <p class="footer-tagline">A fictional storefront. No real orders.</p>
+      <a href="index.html">Storefront</a>
+      <a href="studio.html">IS117 class project</a>
+    </footer>
+  </body>
+</html>
