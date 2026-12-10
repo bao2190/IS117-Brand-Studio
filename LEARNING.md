@@ -5,7 +5,7 @@ AI-drafted task evidence, not a transcript or grade. This file may be public: re
 - **Feature:** BRAND-001 — first branded storefront and live style guide (The Forever Tee)
 - **Date:** 2026-12-09 to 2026-12-10
 - **Conversation context available:** One continuous chat, from setup through the browser review
-- **Review status:** Reviewed by learner on 2026-12-10 ("Yes this is accurate"); no corrections requested. Merge note added afterwards, pending review
+- **Review status:** Reviewed by learner on 2026-12-10 ("Yes this is accurate"); no corrections requested. Merge note added afterwards and confirmed by the learner on 2026-12-10
 
 ## Student contributions
 
