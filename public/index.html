@@ -5,35 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="An unfinished, neutral T-shirt storefront for the IS117 Brand Studio. Build a brand through deliberate, visible design choices."
+      content="The Forever Tee: the timeless tee for any occasion. A clean white base you style your own way. IS117 Brand Studio demo storefront."
     />
-    <title>Your Brand — neutral storefront starter</title>
+    <title>The Forever Tee — the timeless tee for any occasion</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <script src="shop.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <aside class="starter-notice" aria-label="Starter information">
-      <span
-        ><strong>Unfinished by design.</strong> This is a neutral teaching
-        starter. Replace its identity after your brand decisions.</span
-      >
-      <a href="studio.html"
-        >Enter the studio <span aria-hidden="true">↗</span></a
-      >
-    </aside>
     <header class="site-header wrap">
       <a
         class="brand-link"
         href="index.html"
-        aria-label="Your Brand storefront home"
+        aria-label="The Forever Tee storefront home"
         ><img
           class="wordmark"
-          src="assets/wordmark.svg"
-          alt="Neutral starter wordmark"
-          width="175"
-          height="26"
+          src="assets/logo.svg"
+          alt="The Forever Tee"
+          width="239"
+          height="64"
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html" aria-current="page">Shop</a>
@@ -50,34 +41,74 @@
     <main id="main">
       <section class="product-section wrap" aria-labelledby="product-title">
         <div class="product-visual">
-          <div class="visual-label">
-            <span>001 / The starting point</span><span>Unbranded</span>
+          <div class="brand-stage" aria-hidden="true">
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-wheel stage-wheel-left"></span>
+            <span class="stage-wheel stage-wheel-right"></span>
           </div>
           <img
             class="shirt-image"
             src="assets/white-shirt.svg"
-            alt="Plain white, unbranded short-sleeved T-shirt"
-            width="800"
-            height="880"
+            alt="Plain white short-sleeved T-shirt"
+            width="610"
+            height="640"
             fetchpriority="high"
           />
-          <div class="image-caption">
-            <span>One product. Room for your point of view.</span
-            ><span aria-hidden="true">↙</span>
-          </div>
         </div>
         <div class="product-information">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Neutral product
-            / demo only
+          <p class="brand-name">The Forever Tee</p>
+          <h1 id="product-title">The timeless tee for any occasion.</h1>
+          <p class="product-intro">
+            A clean white base for campus, a night out, or the party. Start
+            clean. Wear it your way.
           </p>
-          <h1 id="product-title">The white<br />T-shirt.</h1>
-          <p class="product-intro">A plain shirt. A place to begin.</p>
-          <p class="muted product-description">
-            This starter has a working product page and room for a brand. Its
-            audience, personality, message, and visual direction are still yours
-            to decide.
-          </p>
+          <section class="occasion-picker" aria-labelledby="occasion-title">
+            <h2 id="occasion-title" class="occasion-title">
+              Where are you wearing it?
+            </h2>
+            <div
+              class="occasion-options"
+              role="radiogroup"
+              aria-labelledby="occasion-title"
+            >
+              <label class="occasion-option"
+                ><input
+                  class="occasion-input"
+                  type="radio"
+                  name="occasion"
+                  value="campus"
+                /><span class="occasion-chip">Campus</span></label
+              >
+              <label class="occasion-option"
+                ><input
+                  class="occasion-input"
+                  type="radio"
+                  name="occasion"
+                  value="night-out"
+                /><span class="occasion-chip">Night out</span></label
+              >
+              <label class="occasion-option"
+                ><input
+                  class="occasion-input"
+                  type="radio"
+                  name="occasion"
+                  value="party"
+                /><span class="occasion-chip">Party</span></label
+              >
+            </div>
+            <div class="occasion-tip" aria-live="polite">
+              <p id="occasion-tip-text">
+                Pick one to see a free styling idea. Optional, and it does not
+                change the shirt.
+              </p>
+              <p id="occasion-next" class="occasion-next" hidden></p>
+            </div>
+          </section>
           <div class="price-row">
             <p class="price">$28 <span>USD</span></p>
             <span class="micro-label">Fictional demo price</span>
@@ -115,8 +146,9 @@
               </p>
             </fieldset>
             <button class="button button-primary add-button" type="submit">
-              Add to demo bag <span aria-hidden="true">↗</span>
+              Add to bag
             </button>
+            <p id="add-confirmation" class="add-confirmation" hidden></p>
           </form>
           <p class="demo-disclaimer">
             A classroom interaction, using fictional product data. No order,
@@ -128,12 +160,8 @@
               <dd>White</dd>
             </div>
             <div>
-              <dt>Brand identity</dt>
-              <dd>Not decided yet</dd>
-            </div>
-            <div>
-              <dt>Product claims</dt>
-              <dd>None supplied</dd>
+              <dt>Material, fit and care</dt>
+              <dd>Not yet supplied</dd>
             </div>
           </dl>
         </div>
@@ -145,7 +173,7 @@
         aria-labelledby="bag-title"
       >
         <div>
-          <p class="eyebrow">A small working interaction</p>
+          <p class="eyebrow">Demo only · nothing is charged</p>
           <h2 id="bag-title">Your demo bag.</h2>
         </div>
         <div class="bag-details">
@@ -167,32 +195,15 @@
           </p>
         </div>
       </section>
-
-      <section class="starter-next wrap" aria-labelledby="next-title">
-        <p class="eyebrow">For the person building this site</p>
-        <h2 id="next-title">The shirt stays.<br />The story is your work.</h2>
-        <div>
-          <p>
-            Choose who this is for, decide what the brand should express, and
-            make those choices visible. Keep the storefront and its
-            <a href="styleguide.html">live style guide</a> in sync.
-          </p>
-          <a class="button button-secondary" href="studio.html"
-            >See the studio brief <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer wrap">
       <p>
-        IS117 Brand Studio <span class="footer-separator"> / </span> Neutral
-        starter
+        The Forever Tee <span class="footer-separator"> / </span> IS117 Brand
+        Studio demo
       </p>
-      <p class="footer-tagline">Fictional product. Real design decisions.</p>
-      <a href="https://github.com/kaw393939/is117-brand-studio#readme"
-        >Project README <span aria-hidden="true">↗</span></a
-      >
+      <p class="footer-tagline">A fictional storefront. No real orders.</p>
+      <a href="styleguide.html">Style guide</a>
     </footer>
   </body>
 </html>

@@ -1,0 +1,333 @@
+/* Exploration A: modernist hero for The Forever Tee.
+   Scoped to modernist.html only; it does not load or change styles.css.
+   Reference: Edward McKnight Kauffer, drawing, 1934 (V&A E.3770-2004):
+   a figure built from elementary black shapes on a tilted pale plane,
+   one spiral accent, strong diagonal, black on cream. */
+
+@font-face {
+  font-family: "FT Montserrat";
+  src: url("fonts/montserrat-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT DM Sans";
+  src: url("fonts/dm-sans-variable.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+.explore {
+  --ink: #111;
+  --paper: #f2efe6;
+  --plane: #dcd8cc;
+  --muted: #45443f;
+  --danger: #8f2420;
+  --display: "FT Montserrat", "Helvetica Neue", arial, sans-serif;
+  --body: "FT DM Sans", "Helvetica Neue", arial, sans-serif;
+
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.55;
+}
+
+.explore *,
+.explore *::before,
+.explore *::after {
+  box-sizing: border-box;
+}
+
+.explore img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.explore a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.explore :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  transform: translateY(-180%);
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.explore-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 4rem);
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.explore-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.explore-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.bag-link {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bag-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.35rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50%;
+}
+
+/* Asymmetric two-column grid: image takes the larger, left field. */
+.hero {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem);
+}
+
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+}
+
+/* The tilted pale plane, after Kauffer's angled ground. */
+.hero-plane {
+  position: absolute;
+  inset: 4% 2% 6% 4%;
+  background: var(--plane);
+  clip-path: polygon(6% 22%, 92% 0, 100% 78%, 0 100%);
+}
+
+.hero-spiral {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  width: clamp(4.5rem, 10vw, 8rem);
+}
+
+.hero-shirt {
+  position: relative;
+  width: min(64%, 26rem);
+  transform: rotate(-6deg);
+  filter: drop-shadow(14px 18px 0 rgb(17 17 17 / 18%));
+}
+
+.hero-copy {
+  max-width: 34rem;
+}
+
+.brand-name {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.35rem 0.7rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.hero-support {
+  max-width: 28rem;
+  margin: 1.5rem 0 2rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--ink);
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.product-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.product-form legend {
+  margin-bottom: 0.75rem;
+  font-family: var(--display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.size-options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.size-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.size-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.size-option span {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.size-option input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.size-option input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.field-error {
+  margin: 0.75rem 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.add-button {
+  width: 100%;
+  max-width: 22rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.demo-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bag {
+  margin: 0 clamp(1rem, 4vw, 4rem);
+  padding: 2rem 0 3rem;
+  border-top: 2px solid var(--ink);
+}
+
+.bag h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.bag-message {
+  margin: 0;
+}
+
+.bag-items {
+  padding-left: 1.25rem;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.text-button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.explore-footer {
+  padding: 1.5rem clamp(1rem, 4vw, 4rem) 2.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (width <= 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 20rem;
+  }
+
+  .explore-nav {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
