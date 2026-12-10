@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BRAND-001 hero exploration for The Forever Tee: a postmodernist direction."
+    />
+    <title>The Forever Tee — postmodernist hero exploration</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="postmodernist.css" />
+    <script src="../shop.js" defer></script>
+  </head>
+  <body class="explore">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="explore-bar">
+      <p class="explore-label">
+        BRAND-001 exploration <span aria-hidden="true">/</span> B ·
+        Postmodernist
+      </p>
+      <nav class="explore-nav" aria-label="Exploration navigation">
+        <a href="modernist.html">Compare with A</a>
+        <a href="../index.html">Baseline storefront</a>
+      </nav>
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
+        >Bag <span id="bag-count" class="bag-count">0</span></a
+      >
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="product-title">
+        <div class="hero-visual">
+          <div class="hero-arc" aria-hidden="true">
+            <span class="socket socket-1"></span>
+            <span class="socket socket-2"></span>
+            <span class="socket socket-3"></span>
+            <span class="socket socket-4"></span>
+            <span class="socket socket-5"></span>
+            <span class="socket socket-6"></span>
+            <span class="wheel wheel-left"></span>
+            <span class="wheel wheel-right"></span>
+          </div>
+          <img
+            class="hero-shirt"
+            src="white-shirt-cutout.svg"
+            alt="Plain white short-sleeved T-shirt"
+            width="610"
+            height="640"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-copy">
+          <p class="brand-name">The Forever Tee</p>
+          <h1 id="product-title">The timeless tee for any occasion.</h1>
+          <p class="hero-support">
+            A clean white base for campus, a night out, or the party. Start
+            clean. Wear it your way.
+          </p>
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-error">
+              <legend>Choose a size</legend>
+              <div class="size-options">
+                <label class="size-option"
+                  ><input type="radio" name="size" value="S" /><span
+                    >S</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="M" /><span
+                    >M</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="L" /><span
+                    >L</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="XL" /><span
+                    >XL</span
+                  ></label
+                >
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+            <button class="add-button" type="submit">Add to bag</button>
+          </form>
+          <p class="demo-note">
+            Demo only: no order, payment, or personal information is collected.
+          </p>
+        </div>
+      </section>
+
+      <section id="demo-bag" class="bag" aria-labelledby="bag-title">
+        <h2 id="bag-title">Demo bag</h2>
+        <p
+          id="bag-status"
+          class="bag-message"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Your demo bag is empty. Choose a size to try it.
+        </p>
+        <ul id="bag-items" class="bag-items"></ul>
+        <button id="clear-bag" class="text-button" type="button" disabled>
+          Empty demo bag
+        </button>
+      </section>
+    </main>
+
+    <footer class="explore-footer">
+      <p>
+        Reference: Martine Bedin (for Memphis), Super lamp prototype, made by
+        Fausto Celati, 1981, Victoria and Albert Museum (M.1-2011), shown in
+        <a href="https://www.vam.ac.uk/articles/what-is-postmodernism"
+          >What is Postmodernism?</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

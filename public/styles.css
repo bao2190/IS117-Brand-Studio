@@ -1,19 +1,55 @@
-/* Shared brand tokens. Change these after you agree on your brand direction.
-   Both the storefront and the live style guide use this file. */
+/* The Forever Tee: shared brand tokens (BRAND-001, direction B).
+   Both the storefront and the live style guide use this file.
+   Direction B quotes Martine Bedin's Super lamp (1981, V&A M.1-2011):
+   a blue half-disc stage, a fan of mismatched colors, mixed type. */
+@font-face {
+  font-family: "FT Anton";
+  src: url("assets/fonts/anton-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT Cardo";
+  src: url("assets/fonts/cardo-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT DM Sans";
+  src: url("assets/fonts/dm-sans-variable.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT Anonymous Pro";
+  src: url("assets/fonts/anonymous-pro-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  --color-paper: #f6f5f0;
-  --color-ink: #171a18;
-  --color-muted: #5a615b;
-  --color-line: #d1d5cc;
-  --color-accent: #e3ef56;
-  --color-soft: #e8eae1;
+  --color-paper: #ebebe8;
+  --color-ink: #141414;
+  --color-muted: #45453f;
+  --color-line: #c4c4bd;
+  --color-accent: #f2c230;
+  --color-blue: #1f3591;
+  --color-soft: #dcdcd6;
   --color-white: #fff;
-  --color-danger: #992e28;
-  --font-body:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --font-display:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, sfmono-regular, consolas, monospace;
+  --color-danger: #8f2420;
+  --color-pop-red: #e0533a;
+  --color-pop-lime: #b7d23a;
+  --color-pop-sky: #9cc8e8;
+  --color-pop-green: #3f9a4d;
+  --color-pop-pink: #f0a3a8;
+  --font-body: "FT DM Sans", "Helvetica Neue", arial, sans-serif;
+  --font-display: "FT Anton", "Arial Narrow", impact, sans-serif;
+  --font-serif: "FT Cardo", georgia, serif;
+  --font-mono: "FT Anonymous Pro", ui-monospace, menlo, monospace;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -97,29 +133,29 @@ p {
   margin: 0;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: 550;
-}
-
+/* Mixed visual languages: poster face, classical italic, plain sans. */
 h1 {
+  font-family: var(--font-display);
   font-size: clamp(3.4rem, 6.25vw, 6.6rem);
-  line-height: 0.99;
-  letter-spacing: -0.075em;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 h2 {
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 3.6vw, 3.75rem);
+  font-style: italic;
+  font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.055em;
 }
 
 h3 {
+  font-family: var(--font-body);
   font-size: 1.3rem;
+  font-weight: 650;
   line-height: 1.3;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 p + p {
@@ -143,11 +179,10 @@ p + p {
 .type-label,
 .token-name {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .eyebrow {
@@ -209,7 +244,7 @@ p + p {
 }
 
 .wordmark {
-  width: 150px;
+  width: 168px;
   height: auto;
 }
 
@@ -249,9 +284,11 @@ p + p {
   place-items: center;
   min-width: 1.7rem;
   height: 1.7rem;
-  border: 1px solid var(--color-ink);
+  border: 2px solid var(--color-ink);
   border-radius: 50%;
-  font-size: 0.7rem;
+  background: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 
 .product-section {
@@ -259,12 +296,103 @@ p + p {
   grid-template-columns: 1.13fr 1fr;
   gap: clamp(3rem, 7vw, 8rem);
   padding-block: var(--space-5) 5rem;
-  align-items: start;
+  align-items: center;
 }
 
+/* The object-stage: the tee at the center, everything revolving round it. */
 .product-visual {
   position: relative;
-  background: var(--color-soft);
+  display: grid;
+  place-items: end center;
+  align-self: center;
+  min-height: 34rem;
+  padding-bottom: 3.5rem;
+}
+
+.brand-stage {
+  --stage-r: 50cqi;
+
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  container-type: inline-size;
+  width: min(76%, 34rem);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  background: var(--color-blue);
+  border-radius: 100vmax 100vmax 0 0;
+}
+
+.stage-socket {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 4cqi);
+  width: 8cqi;
+  height: 7cqi;
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--stage-r)));
+  transform-origin: 50% 100%;
+  border-radius: 1.5cqi;
+  background: var(--socket-color);
+}
+
+.stage-socket::after {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 7cqi;
+  height: 7cqi;
+  transform: translateX(-50%);
+  background: #fffdf4;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(20 20 20 / 12%);
+  content: "";
+}
+
+.stage-socket:nth-child(1) {
+  --angle: -72deg;
+  --socket-color: var(--color-pop-red);
+}
+
+.stage-socket:nth-child(2) {
+  --angle: -43deg;
+  --socket-color: var(--color-pop-lime);
+}
+
+.stage-socket:nth-child(3) {
+  --angle: -14deg;
+  --socket-color: var(--color-accent);
+}
+
+.stage-socket:nth-child(4) {
+  --angle: 14deg;
+  --socket-color: var(--color-pop-sky);
+}
+
+.stage-socket:nth-child(5) {
+  --angle: 43deg;
+  --socket-color: var(--color-pop-green);
+}
+
+.stage-socket:nth-child(6) {
+  --angle: 72deg;
+  --socket-color: var(--color-pop-pink);
+}
+
+.stage-wheel {
+  position: absolute;
+  bottom: -5cqi;
+  width: 12cqi;
+  height: 12cqi;
+  background: radial-gradient(circle, #6a6a6a 0 22%, var(--color-ink) 24%);
+  border-radius: 50%;
+}
+
+.stage-wheel-left {
+  left: 14%;
+}
+
+.stage-wheel-right {
+  right: 14%;
 }
 
 .visual-label {
@@ -278,10 +406,13 @@ p + p {
 }
 
 .shirt-image {
-  width: 100%;
+  position: relative;
+  width: min(42%, 17rem);
   height: auto;
-  aspect-ratio: 800 / 880;
-  object-fit: contain;
+  aspect-ratio: 610 / 640;
+  margin-bottom: 4rem;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 12px 18px rgb(20 20 20 / 25%));
 }
 
 .image-caption {
@@ -306,7 +437,24 @@ p + p {
 }
 
 .product-information h1 {
-  margin-top: 1.6rem;
+  position: relative;
+  margin-top: 1.2rem;
+}
+
+/* A yellow block slips out of alignment behind the headline. */
+.product-information h1::before {
+  position: absolute;
+  inset: 40% 0 -0.15em 18%;
+  z-index: -1;
+  background: var(--color-accent);
+  content: "";
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-style: italic;
+  line-height: 1.1;
 }
 
 .product-intro {
@@ -333,9 +481,9 @@ p + p {
 }
 
 .price {
-  font-size: 1.65rem;
-  letter-spacing: -0.04em;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
 }
 
 .price span {
@@ -360,8 +508,9 @@ fieldset {
 
 legend {
   padding: 0;
-  font-size: 0.84rem;
-  font-weight: 650;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .field-help {
@@ -371,9 +520,9 @@ legend {
 }
 
 .size-options {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
   margin-top: 1rem;
 }
 
@@ -394,23 +543,26 @@ legend {
 .size-option span {
   display: grid;
   place-items: center;
-  min-height: 3.2rem;
-  border: 1px solid var(--color-line);
-  background: var(--color-paper);
-  font-size: 0.83rem;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
   transition:
     background 150ms ease,
     border-color 150ms ease;
 }
 
 .size-option input:checked + span {
-  background: var(--color-ink);
+  background: var(--color-blue);
   border-color: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-white);
 }
 
 .size-option input:hover + span {
-  border-color: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
 }
 
 .size-option input:focus-visible + span {
@@ -429,21 +581,84 @@ legend {
   font-weight: 550;
 }
 
+/* Occasion picker: a voluntary choice followed by a free styling idea. */
+.occasion-picker {
+  margin-top: 2rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-white);
+}
+
+.occasion-title {
+  font-size: 1.5rem;
+}
+
+.occasion-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.occasion-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.occasion-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.occasion-chip {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 100vmax;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.occasion-input:checked + .occasion-chip {
+  background: var(--color-accent);
+}
+
+.occasion-input:focus-visible + .occasion-chip {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.occasion-tip {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.occasion-next {
+  font-weight: 700;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
   min-height: 3.4rem;
-  border: 1px solid var(--color-ink);
+  border: 2px solid var(--color-ink);
   padding: 0.9rem 1.25rem;
-  font-size: 0.82rem;
-  font-weight: 550;
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
   transition:
     background 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
 }
 
 .button > span[aria-hidden] {
@@ -452,13 +667,14 @@ legend {
 }
 
 .button-primary {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-blue);
 }
 
 .button-primary:hover {
-  background: var(--color-accent);
-  color: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-blue);
+  transform: translate(3px, 3px);
 }
 
 .button-secondary {
@@ -472,7 +688,16 @@ legend {
 
 .add-button {
   width: 100%;
-  margin-top: 1.4rem;
+  max-width: 24rem;
+  margin-top: 1.6rem;
+  justify-content: center;
+}
+
+.add-confirmation {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .demo-disclaimer {
@@ -511,7 +736,7 @@ legend {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
-  border-top: 1px solid var(--color-line);
+  border-top: 2px dashed var(--color-ink);
   padding-block: 3rem;
 }
 
@@ -769,7 +994,7 @@ legend {
 
 .logo-mono {
   width: 190px;
-  filter: brightness(0);
+  height: auto;
 }
 
 .logo-variant p,
@@ -785,7 +1010,7 @@ legend {
 
 .palette-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
   gap: 0.65rem;
 }
 
@@ -837,10 +1062,17 @@ legend {
 .type-display {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 4.5vw, 5rem);
-  font-weight: 550;
-  letter-spacing: -0.075em;
-  line-height: 1;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
   max-width: 700px;
+}
+
+.type-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-style: italic;
+  line-height: 1.15;
 }
 
 .type-body {
@@ -851,9 +1083,8 @@ legend {
 
 .type-mono {
   font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .spacing-grid {
@@ -913,10 +1144,31 @@ legend {
 }
 
 .voice-example {
-  font-size: 1.7rem !important;
+  font-family: var(--font-serif);
+  font-size: 1.9rem !important;
+  font-style: italic;
   color: var(--color-ink) !important;
-  letter-spacing: -0.035em;
   line-height: 1.3;
+}
+
+.guide-stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 20rem;
+  padding-bottom: 2.5rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.guide-stage .brand-stage {
+  bottom: 2rem;
+  width: min(70%, 26rem);
+}
+
+.guide-stage .shirt-image {
+  width: min(34%, 11rem);
+  margin-bottom: 3rem;
 }
 
 .guide-footer-note {
@@ -968,7 +1220,7 @@ legend {
   }
 
   .product-information h1 {
-    font-size: clamp(3.4rem, 7vw, 5rem);
+    font-size: clamp(3rem, 6vw, 4.6rem);
   }
 
   .product-information {
@@ -993,7 +1245,6 @@ legend {
   }
 
   .palette-grid {
-    grid-template-columns: repeat(3, 1fr);
     row-gap: 1.6rem;
   }
 }
@@ -1061,11 +1312,8 @@ legend {
   .product-visual {
     max-width: 600px;
     width: 100%;
+    min-height: 22rem;
     margin-inline: auto;
-  }
-
-  .shirt-image {
-    max-height: 530px;
   }
 
   .product-information {
@@ -1074,8 +1322,8 @@ legend {
   }
 
   .product-information h1 {
-    font-size: clamp(4.2rem, 13vw, 7rem);
-    margin-top: 1rem;
+    font-size: clamp(2.6rem, 11vw, 5rem);
+    margin-top: 0.8rem;
   }
 
   .product-intro {
@@ -1177,10 +1425,6 @@ legend {
     font-size: 0.73rem;
   }
 
-  .palette-grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
-
   .color-swatch {
     height: 85px;
   }
@@ -1249,10 +1493,6 @@ legend {
 
   .decision-grid p:last-child {
     grid-column: 2;
-  }
-
-  .palette-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .color-swatch {

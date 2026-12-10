@@ -9,6 +9,7 @@
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
   const clearBag = document.querySelector("#clear-bag");
+  const addConfirmation = document.querySelector("#add-confirmation");
   const sizes = ["S", "M", "L", "XL"];
   const bag = [];
 
@@ -42,6 +43,16 @@
     renderBag();
     const itemWord = bag.length === 1 ? "item" : "items";
     bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
+    if (addConfirmation) {
+      const bagLink = document.createElement("a");
+      bagLink.href = "#demo-bag";
+      bagLink.textContent = `View bag (${bag.length})`;
+      addConfirmation.replaceChildren(
+        `Added: size ${selected.value} · `,
+        bagLink,
+      );
+      addConfirmation.hidden = false;
+    }
   });
 
   form.addEventListener("change", () => {
@@ -54,8 +65,40 @@
   clearBag.addEventListener("click", () => {
     bag.length = 0;
     renderBag();
+    if (addConfirmation) addConfirmation.hidden = true;
     bagStatus.textContent =
       "Your demo bag is empty. Choose a size to try it again.";
     form.querySelector('input[name="size"]:checked')?.focus();
+  });
+})();
+
+// Ethical consistency + reciprocity: the visitor may choose an occasion
+// (voluntary), receives a free styling idea, and the next step follows
+// from that choice. No product claims; nothing is preselected.
+(() => {
+  const picker = document.querySelector(".occasion-picker");
+  if (!picker) return;
+  const tipText = document.querySelector("#occasion-tip-text");
+  const next = document.querySelector("#occasion-next");
+  const ideas = {
+    campus: {
+      name: "campus",
+      tip: "Campus: wear it on its own with relaxed jeans or trousers, or under an open overshirt. Clean sneakers keep it simple.",
+    },
+    "night-out": {
+      name: "a night out",
+      tip: "Night out: layer it under a bomber or denim jacket. Darker bottoms sharpen the contrast with the white.",
+    },
+    party: {
+      name: "the party",
+      tip: "Party: let one piece do the talking, like a chain, a statement jacket or bold sneakers. The plain tee keeps the look balanced.",
+    },
+  };
+  picker.addEventListener("change", (event) => {
+    const idea = ideas[event.target.value];
+    if (!idea) return;
+    tipText.textContent = idea.tip;
+    next.textContent = `Ready for ${idea.name}? Choose your size below.`;
+    next.hidden = false;
   });
 })();

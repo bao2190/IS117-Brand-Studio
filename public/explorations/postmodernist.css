@@ -1,0 +1,432 @@
+/* Exploration B: postmodernist hero for The Forever Tee.
+   Scoped to postmodernist.html only; it does not load or change styles.css.
+   Reference: Martine Bedin (for Memphis), Super lamp prototype, 1981
+   (V&A M.1-2011): a deep-blue half-disc on toy wheels, ringed by a fan of
+   mismatched colored sockets. A lamp that quotes a toy. Here the same move
+   is applied to a shirt: a playful object-stage, with typefaces from
+   different visual languages layered on one page. */
+
+@font-face {
+  font-family: "FT Anton";
+  src: url("fonts/anton-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT Cardo";
+  src: url("fonts/cardo-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT DM Sans";
+  src: url("fonts/dm-sans-variable.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT Anonymous Pro";
+  src: url("fonts/anonymous-pro-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.explore {
+  --ink: #141414;
+  --paper: #ebebe8;
+  --blue: #1f3591;
+  --yellow: #f2c230;
+  --muted: #3f3f3c;
+  --danger: #8f2420;
+  --display: "FT Anton", "Arial Narrow", impact, sans-serif;
+  --serif: "FT Cardo", georgia, serif;
+  --body: "FT DM Sans", "Helvetica Neue", arial, sans-serif;
+  --mono: "FT Anonymous Pro", ui-monospace, menlo, monospace;
+
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.55;
+}
+
+.explore *,
+.explore *::before,
+.explore *::after {
+  box-sizing: border-box;
+}
+
+.explore img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.explore a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.explore :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  transform: translateY(-180%);
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.explore-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 4rem);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.explore-label {
+  margin: 0;
+}
+
+.explore-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.bag-link {
+  text-decoration: none;
+}
+
+.bag-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.35rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 4vw, 4rem);
+}
+
+/* The object-stage: shirt in front of a half-disc on wheels. */
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 30rem;
+  padding-bottom: 3rem;
+}
+
+.hero-arc {
+  --r: 50cqi;
+
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  container-type: inline-size;
+  width: min(74%, 30rem);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  background: var(--blue);
+  border-radius: 100vmax 100vmax 0 0;
+}
+
+.socket {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 4cqi);
+  width: 8cqi;
+  height: 7cqi;
+  transform-origin: 50% 100%;
+  border-radius: 1.5cqi;
+  background: var(--socket);
+}
+
+.socket::after {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 7cqi;
+  height: 7cqi;
+  transform: translateX(-50%);
+  background: #fffdf4;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(20 20 20 / 12%);
+  content: "";
+}
+
+.socket-1 {
+  --socket: #e0533a;
+
+  transform: rotate(-72deg) translateY(calc(-1 * var(--r)));
+}
+
+.socket-2 {
+  --socket: #b7d23a;
+
+  transform: rotate(-43deg) translateY(calc(-1 * var(--r)));
+}
+
+.socket-3 {
+  --socket: var(--yellow);
+
+  transform: rotate(-14deg) translateY(calc(-1 * var(--r)));
+}
+
+.socket-4 {
+  --socket: #9cc8e8;
+
+  transform: rotate(14deg) translateY(calc(-1 * var(--r)));
+}
+
+.socket-5 {
+  --socket: #3f9a4d;
+
+  transform: rotate(43deg) translateY(calc(-1 * var(--r)));
+}
+
+.socket-6 {
+  --socket: #f0a3a8;
+
+  transform: rotate(72deg) translateY(calc(-1 * var(--r)));
+}
+
+.wheel {
+  position: absolute;
+  bottom: -5cqi;
+  width: 12cqi;
+  height: 12cqi;
+  background: radial-gradient(circle, #6a6a6a 0 22%, var(--ink) 24%);
+  border-radius: 50%;
+}
+
+.wheel-left {
+  left: 14%;
+}
+
+.wheel-right {
+  right: 14%;
+}
+
+.hero-shirt {
+  position: relative;
+  width: min(40%, 15rem);
+  margin-bottom: 3.5rem;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 12px 18px rgb(20 20 20 / 25%));
+}
+
+.hero-copy {
+  position: relative;
+  max-width: 34rem;
+}
+
+.brand-name {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+/* Layering: the condensed headline sits over a yellow block that slips out
+   of alignment with the text, a deliberate visual contradiction. */
+.hero h1 {
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.hero h1::before {
+  position: absolute;
+  inset: 38% 0 -0.15em 18%;
+  z-index: -1;
+  background: var(--yellow);
+  content: "";
+}
+
+.hero-support {
+  max-width: 28rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.125rem;
+}
+
+.product-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.product-form legend {
+  margin-bottom: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.size-options {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.size-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.size-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.size-option span {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-family: var(--mono);
+}
+
+.size-option input:checked + span {
+  background: var(--blue);
+  color: #fff;
+}
+
+.size-option input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.field-error {
+  margin: 0.75rem 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.add-button {
+  width: 100%;
+  max-width: 22rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--blue);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  box-shadow: 3px 3px 0 var(--blue);
+  transform: translate(3px, 3px);
+}
+
+.demo-note {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.bag {
+  margin: 0 clamp(1rem, 4vw, 4rem);
+  padding: 2rem 0 3rem;
+  border-top: 2px dashed var(--ink);
+}
+
+.bag h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.bag-message {
+  margin: 0;
+}
+
+.bag-items {
+  padding-left: 1.25rem;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.text-button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.explore-footer {
+  padding: 1.5rem clamp(1rem, 4vw, 4rem) 2.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (width <= 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 21rem;
+  }
+
+  .explore-nav {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-button:hover {
+    transform: none;
+  }
+}

@@ -42,9 +42,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await plain.goto(`http://127.0.0.1:${preview.address().port}`);
     const originalTitle = await plain.title();
     await page.locator('input[name="size"][value="M"]').check();
-    await page
-      .getByRole("button", { name: "Add to demo bag", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
     await expect(page.locator("#bag-count")).toHaveText("1");
 
     await save("index.html", (html) =>
