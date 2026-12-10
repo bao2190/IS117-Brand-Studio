@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Build A/B for The Forever Tee: two live versions of the store, the checks run on both, a tester walk-through and the version chosen for launch."
+    />
+    <title>Build A/B — The Forever Tee</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="The Forever Tee storefront home"
+        ><img
+          class="wordmark"
+          src="assets/logo.svg"
+          alt="The Forever Tee"
+          width="239"
+          height="64"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a
+        ><a class="nav-link" href="styleguide.html">Style guide</a
+        ><a class="nav-link" href="research.html">Research</a
+        ><a class="nav-link" href="plan.html">Plan</a
+        ><a class="nav-link" href="build.html" aria-current="page">Build</a>
+      </nav>
+      <span class="micro-label">BUILD-001</span>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="build-title">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Build A/B /
+          Benjamin Odhiambo / 10 December 2026
+        </p>
+        <h1 id="build-title">Two versions,<br />one launch.</h1>
+        <p class="hero-summary">
+          The same shirt, code, content and data, in two step orders.
+          <strong>Both are live.</strong> Orders are demo orders saved only in
+          your browser; nothing is charged.
+        </p>
+      </section>
+
+      <nav class="page-subnav wrap" aria-label="Build sections">
+        <a class="section-link" href="#versions">01 Versions</a
+        ><a class="section-link" href="#setup">02 Setup</a
+        ><a class="section-link" href="#checks">03 Checks</a
+        ><a class="section-link" href="#tester">04 Tester</a
+        ><a class="section-link" href="#choice">05 Choice</a>
+      </nav>
+
+      <section
+        id="versions"
+        class="guide-section wrap"
+        aria-labelledby="versions-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">01 / Versions</span>
+          <h2 id="versions-title">What differs.</h2>
+          <p>Only the order of the steps.</p>
+        </div>
+        <div class="guide-content">
+          <div class="voice-grid">
+            <div>
+              <h3><a href="index.html">Version A: occasion first</a></h3>
+              <p>
+                Pick where you're wearing it, see a styling idea, then “Ready
+                for the party? Choose your size below.” Then size, quantity and
+                Add to bag.
+              </p>
+            </div>
+            <div>
+              <h3><a href="b.html">Version B: size first</a></h3>
+              <p>
+                Pick a size and quantity, then the occasion; the idea is labeled
+                for that choice (“Size L, for the party:”) and ends with “Add it
+                to your bag.” This is Story 2 from the
+                <a href="plan.html#stories">plan</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="setup"
+        class="guide-section wrap"
+        aria-labelledby="setup-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">02 / Setup</span>
+          <h2 id="setup-title">Shared parts.</h2>
+          <p>Reused across both versions.</p>
+        </div>
+        <div class="guide-content">
+          <ul class="check-list">
+            <li>
+              <strong>Code:</strong> one script, <code>shop.js</code>, reads
+              each page's version and step order.
+            </li>
+            <li>
+              <strong>Data:</strong> one product record (white T-shirt, $28 demo
+              price, sizes S–XL, quantity 1–10) and one set of styling ideas.
+            </li>
+            <li>
+              <strong>Content and style:</strong> the same copy, logo, fonts and
+              <code>styles.css</code>.
+            </li>
+            <li>
+              <strong>Orders:</strong> saved as JSON in the browser's
+              <code>localStorage</code> with a reference such as
+              <code>FT-20261210-4821</code>, the sizes, quantities, total and
+              version. The made-up name and email are checked for format and
+              never saved.
+            </li>
+            <li>
+              <strong>Repository:</strong>
+              <a href="https://github.com/bao2190/IS117-Brand-Studio"
+                >bao2190/IS117-Brand-Studio</a
+              >; run locally with <code>npm ci</code> and
+              <code>npm run dev</code>; check with <code>npm run check</code>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="checks"
+        class="guide-section wrap"
+        aria-labelledby="checks-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">03 / Checks</span>
+          <h2 id="checks-title">From the plan.</h2>
+          <p>Size, quantity, total, invalid entries and order history.</p>
+        </div>
+        <div class="guide-content">
+          <section
+            class="table-scroll"
+            aria-label="Check results table"
+            tabindex="0"
+          >
+            <table class="research-table">
+              <caption>
+                Checks run on both versions, 10 December 2026
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Size</th>
+                  <td>
+                    No size shows “Choose a size…” and the bag stays at 0;
+                    choosing M adds it (browser tests, both versions).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Quantity and total</th>
+                  <td>L × 2 shows a bag count of 2 and “Total: $56.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">Invalid entries</th>
+                  <td>
+                    Quantities 0, 11, 1.5 and blank each show “Choose a whole
+                    number from 1 to 10” and add nothing; an email without the
+                    name@example.com form is rejected and nothing is saved.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Order history</th>
+                  <td>
+                    Automated test in both versions: the reference and $56 are
+                    still listed after reloading, and the saved data contains no
+                    name or email. My own order in Version B:
+                    <strong>FT-20261210-2981 · Total $56 · L × 2</strong>, still
+                    in the order history after reloading.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Keyboard and phone</th>
+                  <td>
+                    Keyboard test: skip link → size → quantity → Add to bag.
+                    Accessibility scan and 375px no-overflow test pass on both
+                    versions.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prepared checks</th>
+                  <td>
+                    <code>npm run check</code>: format and lint pass, 7/7 server
+                    tests, 28/28 browser tests.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <section
+        id="tester"
+        class="guide-section wrap"
+        aria-labelledby="tester-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">04 / Tester</span>
+          <h2 id="tester-title">Without coaching.</h2>
+          <p>Where a tester hesitated in each version.</p>
+        </div>
+        <div class="guide-content">
+          <p class="guide-note">
+            Simulated tester: the AI assistant walked through both versions at
+            phone width (375px) with one goal, “buy one white tee in size M,”
+            and recorded where the page made it pause. This is a simulation, not
+            a real person, and the assistant helped build the site, so it is not
+            truly uncoached. A real tester is still worth adding.
+          </p>
+          <section
+            class="table-scroll"
+            aria-label="Tester hesitations table"
+            tabindex="0"
+          >
+            <table class="research-table">
+              <caption>
+                Where the simulated tester hesitated
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Version A</th>
+                  <td>
+                    The occasion box comes before the sizes, so the first pause
+                    is “do I have to pick an occasion to buy?” (it says optional
+                    in small text). The sizes start about 1,150px down the page.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Version B</th>
+                  <td>
+                    Sizes come sooner (about 900px down), but after size and
+                    quantity the occasion box sits between them and Add to bag,
+                    so the pause is “is this required?” and the button is about
+                    450px further on, versus about 200px in A.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Both</th>
+                  <td>
+                    After Add to bag, the checkout is about 650px further down
+                    and not on screen; the “View bag” link is the way to it. The
+                    “Email (made up)” label prevents a pause about using a real
+                    email.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <section
+        id="choice"
+        class="guide-section wrap"
+        aria-labelledby="choice-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">05 / Choice</span>
+          <h2 id="choice-title">What I'd launch.</h2>
+          <p>Decided after the checks and the tester.</p>
+        </div>
+        <div class="guide-content">
+          <div class="research-callout">
+            <h3>Launch: Version B, size first</h3>
+            <p class="voice-example">
+              “It aligns stronger with the personal tailor method by having size
+              come sooner.”
+            </p>
+            <p>
+              Still open: the tester's pause at the optional occasion box
+              between quantity and Add to bag, and the checkout sitting off
+              screen after adding. Both are worth a follow-up change and a real
+              tester.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        The Forever Tee <span class="footer-separator"> / </span> IS117 Brand
+        Studio demo
+      </p>
+      <p class="footer-tagline">A fictional storefront. No real orders.</p>
+      <a href="index.html">Storefront</a>
+      <a href="studio.html">IS117 class project</a>
+    </footer>
+  </body>
+</html>
