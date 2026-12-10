@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The Forever Tee: the timeless tee for any occasion. A clean white base you style your own way. IS117 Brand Studio demo storefront."
+    />
+    <title>The Forever Tee — Version B (size first)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body data-version="B" data-flow="size-first">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="The Forever Tee storefront home"
+        ><img
+          class="wordmark"
+          src="assets/logo.svg"
+          alt="The Forever Tee"
+          width="239"
+          height="64"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="plan.html">Plan</a>
+        <a class="nav-link" href="build.html">Build</a>
+      </nav>
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
+        >Demo bag <span id="bag-count" class="bag-count">0</span></a
+      >
+    </header>
+
+    <main id="main">
+      <section class="product-section wrap" aria-labelledby="product-title">
+        <div class="product-visual">
+          <div class="brand-stage" aria-hidden="true">
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-socket"></span>
+            <span class="stage-wheel stage-wheel-left"></span>
+            <span class="stage-wheel stage-wheel-right"></span>
+          </div>
+          <img
+            class="shirt-image"
+            src="assets/white-shirt.svg"
+            alt="Plain white short-sleeved T-shirt"
+            width="610"
+            height="640"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="product-information">
+          <p class="brand-name">The Forever Tee</p>
+          <h1 id="product-title">The timeless tee for any occasion.</h1>
+          <p class="product-intro">
+            A clean white base for campus, a night out, or the party. Start
+            clean. Wear it your way.
+          </p>
+          <div class="price-row">
+            <p class="price">$28 <span>USD</span></p>
+            <span class="micro-label">Fictional demo price</span>
+          </div>
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Choose a size</legend>
+              <p id="size-help" class="field-help">
+                Demo sizes: S, M, L, and XL.
+              </p>
+              <div class="size-options">
+                <label class="size-option"
+                  ><input type="radio" name="size" value="S" /><span
+                    >S</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="M" /><span
+                    >M</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="L" /><span
+                    >L</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="XL" /><span
+                    >XL</span
+                  ></label
+                >
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+            <div class="quantity-field">
+              <label class="field-label" for="quantity">Quantity</label>
+              <input
+                class="text-input"
+                id="quantity"
+                name="quantity"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                aria-describedby="quantity-help quantity-error"
+              />
+              <p id="quantity-help" class="field-help">From 1 to 10.</p>
+              <p id="quantity-error" class="field-error" role="alert" hidden>
+                Choose a whole number from 1 to 10.
+              </p>
+            </div>
+            <section class="occasion-picker" aria-labelledby="occasion-title">
+              <h2 id="occasion-title" class="occasion-title">
+                Where are you wearing it?
+              </h2>
+              <div
+                class="occasion-options"
+                role="radiogroup"
+                aria-labelledby="occasion-title"
+              >
+                <label class="occasion-option"
+                  ><input
+                    class="occasion-input"
+                    type="radio"
+                    name="occasion"
+                    value="campus"
+                  /><span class="occasion-chip">Campus</span></label
+                >
+                <label class="occasion-option"
+                  ><input
+                    class="occasion-input"
+                    type="radio"
+                    name="occasion"
+                    value="night-out"
+                  /><span class="occasion-chip">Night out</span></label
+                >
+                <label class="occasion-option"
+                  ><input
+                    class="occasion-input"
+                    type="radio"
+                    name="occasion"
+                    value="party"
+                  /><span class="occasion-chip">Party</span></label
+                >
+              </div>
+              <div class="occasion-tip" aria-live="polite">
+                <p id="occasion-tip-text">
+                  Pick one to see a free styling idea for your size. Optional,
+                  and it does not change the shirt.
+                </p>
+                <p id="occasion-next" class="occasion-next" hidden></p>
+              </div>
+            </section>
+            <button class="button button-primary add-button" type="submit">
+              Add to bag
+            </button>
+            <p id="add-confirmation" class="add-confirmation" hidden></p>
+          </form>
+          <p class="demo-disclaimer">
+            A classroom demo with fictional product data. No real order or
+            payment. Demo orders are saved only in this browser; names and
+            emails are never saved.
+          </p>
+          <dl class="product-facts">
+            <div>
+              <dt>Color</dt>
+              <dd>White</dd>
+            </div>
+            <div>
+              <dt>Material, fit and care</dt>
+              <dd>Not yet supplied</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section
+        id="demo-bag"
+        class="bag-section wrap"
+        aria-labelledby="bag-title"
+      >
+        <div>
+          <p class="eyebrow">Demo only · nothing is charged</p>
+          <h2 id="bag-title">Your demo bag.</h2>
+        </div>
+        <div class="bag-details">
+          <p
+            id="bag-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Your demo bag is empty. Choose a size to try it.
+          </p>
+          <ul id="bag-items" class="bag-items"></ul>
+          <p id="bag-total" class="bag-total" hidden>Total: $0</p>
+          <button
+            id="clear-bag"
+            class="text-button"
+            type="button"
+            disabled
+            hidden
+          >
+            Empty demo bag
+          </button>
+          <section
+            id="checkout"
+            class="checkout"
+            aria-labelledby="checkout-title"
+            hidden
+          >
+            <h3 id="checkout-title" class="checkout-title">Demo checkout</h3>
+            <p class="field-help">
+              Use made-up details. Only the order reference, sizes, quantities
+              and total are saved on this device; the name and email are never
+              saved.
+            </p>
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <label class="field-label" for="demo-name">Name (made up)</label>
+              <input
+                class="text-input"
+                id="demo-name"
+                name="demo-name"
+                type="text"
+                autocomplete="off"
+                aria-describedby="checkout-error"
+              />
+              <label class="field-label" for="demo-email"
+                >Email (made up)</label
+              >
+              <input
+                class="text-input"
+                id="demo-email"
+                name="demo-email"
+                type="email"
+                autocomplete="off"
+                placeholder="name@example.com"
+                aria-describedby="checkout-error"
+              />
+              <p
+                id="checkout-error"
+                class="field-error"
+                role="alert"
+                hidden
+              ></p>
+              <button class="button button-primary" type="submit">
+                Place demo order
+              </button>
+            </form>
+          </section>
+          <p
+            id="order-confirmation"
+            class="order-confirmation"
+            role="status"
+            tabindex="-1"
+            hidden
+          ></p>
+          <p class="field-help">
+            The bag resets when this page reloads. Placed demo orders stay in
+            the order history on this device.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="order-history"
+        class="bag-section wrap"
+        aria-labelledby="history-title"
+      >
+        <div>
+          <p class="eyebrow">Saved in this browser only</p>
+          <h2 id="history-title">Order history.</h2>
+        </div>
+        <div class="bag-details">
+          <p id="order-empty">No demo orders yet.</p>
+          <ol id="order-list" class="bag-items order-list"></ol>
+          <button id="clear-history" class="text-button" type="button" hidden>
+            Clear order history
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        The Forever Tee <span class="footer-separator"> / </span> IS117 Brand
+        Studio demo
+      </p>
+      <p class="footer-tagline">
+        A fictional storefront. No real orders. Version B: size first.
+      </p>
+      <a href="styleguide.html">Style guide</a>
+      <a href="studio.html">IS117 class project</a>
+    </footer>
+  </body>
+</html>

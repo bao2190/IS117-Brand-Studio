@@ -9,7 +9,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Stage: Kept — `BRAND-001` merged into `main` (PR #2, merge commit 54a905f, 2026-12-10).
 - Current feature: `BRAND-001` — first branded storefront and live style guide.
 - Status: Complete. Issue [#1](https://github.com/bao2190/IS117-Brand-Studio/issues/1) closed by [PR #2](https://github.com/bao2190/IS117-Brand-Studio/pull/2). Published 2026-12-10: [https://bao2190.github.io/IS117-Brand-Studio/](https://bao2190.github.io/IS117-Brand-Studio/) (verified loading).
-- Next small decision: `PLAN-001` in progress (see below). RESEARCH-001 merged via PR #8.
+- Next small decision: `BUILD-001` in progress (see below). RESEARCH-001 merged via PR #8; PLAN-001 merged via PR #10.
 
 ## Product boundary
 
@@ -118,6 +118,20 @@ Write a short result and link only evidence that exists. A passing browser check
 | Self-reflection                    | Story 3 explained; reload test added after a prompt; Fathom-as-privacy-check corrected; plan revised                                                                                                                                    |
 | Checks                             | AI render check at 1280px and 375px; `/plan.html` added to the integrity/axe and narrow-screen tests. Learner-run `npm run check` (2026-12-10): format and lint pass, 7/7 server tests, 15/15 Playwright tests                          |
 
+## BUILD-001 — A/B storefront, demo checkout and order history
+
+**Scope:** the course's Build A/B assignment, done solo. Issue [#11](https://github.com/bao2190/IS117-Brand-Studio/issues/11); branch `build-001`; pages `public/index.html` (Version A), `public/b.html` (Version B), `public/build.html` (Build A/B record).
+
+| Item                 | Agreement or evidence                                                                                                                                                                                                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A/B difference       | A: occasion first, then size (existing flow). B: size first, then occasion, with a tip labeled for the size (Story 2). Learner confirmed the comparison                                                                                                                                                                             |
+| Shared code and data | One `shop.js` reads `data-version` and `data-flow`; one product record ($28 demo price, S–XL, quantity 1–10) and one set of styling ideas; shared `styles.css`                                                                                                                                                                      |
+| Checkout fields      | Learner chose option B: a made-up name and email, with the email format checked; only reference, items, total, version and timestamp are saved in `localStorage` (`forever-tee-orders`)                                                                                                                                             |
+| Learner's demo order | FT-20261210-2981 · Total $56 · L × 2 · Version B; found in order history after reloading                                                                                                                                                                                                                                            |
+| Checks               | Learner-run `npm run check` (2026-12-10): format and lint pass, 7/7 server, 28/28 Playwright (quantity/total, 4 invalid quantities, bad email, reload persistence in A and B, no name/email saved, B tailored tip, keyboard incl. quantity, axe and 375px on all 7 pages). The keyboard test was updated for the new Quantity field |
+| Tester               | AI-simulated walk-through at 375px (labeled; not a real or uncoached person). Hesitations: A, occasion box before the sizes; B, the optional occasion box between quantity and Add to bag; both, checkout off screen after adding                                                                                                   |
+| Launch choice        | Version B. Learner: "it aligns stronger with the personal tailor method by having size come sooner"                                                                                                                                                                                                                                 |
+
 ## Later
 
-After `RESEARCH-001`: the About / brand story section the learner suggested, or real fit measurements and photos.
+Next options: make B the main storefront; reduce B's pause at the occasion box and bring checkout closer to Add to bag, then test with a real person; the About / brand story section; real fit measurements and photos (#4, #5).

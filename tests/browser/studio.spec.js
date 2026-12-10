@@ -68,6 +68,8 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
+  await expect(page.getByLabel("Quantity")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to bag", exact: true }),
   ).toBeFocused();
@@ -75,11 +77,106 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
+test("positive: quantity updates the bag count and total", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[name="size"][value="L"]').check();
+  await page.getByLabel("Quantity").fill("2");
+  await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await expect(page.locator("#bag-total")).toHaveText("Total: $56");
+  await expect(page.locator("#add-confirmation")).toContainText(
+    "Added: size L × 2",
+  );
+});
+
+for (const bad of ["0", "11", "1.5", ""]) {
+  test(`negative: quantity "${bad}" explains the problem and keeps the bag empty`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.getByLabel("Quantity").fill(bad);
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await expect(page.locator("#quantity-error")).toBeVisible();
+    await expect(page.locator("#bag-count")).toHaveText("0");
+  });
+}
+
+test("negative: checkout rejects a badly formed email and saves nothing", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('input[name="size"][value="M"]').check();
+  await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+  await page.getByLabel("Name (made up)").fill("Test Shopper");
+  await page.getByLabel("Email (made up)").fill("not-an-email");
+  await page
+    .getByRole("button", { name: "Place demo order", exact: true })
+    .click();
+  await expect(page.locator("#checkout-error")).toContainText("email");
+  await expect(page.locator("#order-empty")).toBeVisible();
+  expect(
+    await page.evaluate(() => localStorage.getItem("forever-tee-orders")),
+  ).toBeNull();
+});
+
+for (const [route, version] of [
+  ["/", "A"],
+  ["/b.html", "B"],
+]) {
+  test(`positive: a demo order keeps its reference and total after reloading (Version ${version})`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await page.locator('input[name="size"][value="L"]').check();
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await page.getByLabel("Name (made up)").fill("Test Shopper");
+    await page.getByLabel("Email (made up)").fill("test@example.com");
+    await page
+      .getByRole("button", { name: "Place demo order", exact: true })
+      .click();
+    const confirmation = page.locator("#order-confirmation");
+    await expect(confirmation).toContainText("Total $56");
+    const reference = (await confirmation.textContent()).match(
+      /FT-\d{8}-\d{4}/,
+    )[0];
+    const saved = await page.evaluate(() =>
+      localStorage.getItem("forever-tee-orders"),
+    );
+    expect(saved).not.toContain("Test Shopper");
+    expect(saved).not.toContain("test@example.com");
+    await page.reload();
+    const history = page.locator("#order-list");
+    await expect(history).toContainText(reference);
+    await expect(history).toContainText("Total $56");
+    await expect(history).toContainText(`Version ${version}`);
+  });
+}
+
+test("positive: Version B tailors the styling idea to the chosen size", async ({
+  page,
+}) => {
+  await page.goto("/b.html");
+  await page.locator('input[name="size"][value="L"]').check();
+  await page.locator('input[name="occasion"][value="party"]').check();
+  await expect(page.locator("#occasion-tip-text")).toContainText(
+    "Size L, for the party:",
+  );
+  await expect(page.locator("#occasion-next")).toHaveText(
+    "Add it to your bag.",
+  );
+  await expect(page.locator("#bag-count")).toHaveText("0");
+});
+
 for (const route of [
   "/",
   "/styleguide.html",
   "/research.html",
   "/plan.html",
+  "/b.html",
+  "/build.html",
   "/studio.html",
 ]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
