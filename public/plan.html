@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The plan for The Forever Tee: shopper, promise, look, honest persuasion, three user stories with tests, a demo checkout plan, and the checks to run."
+    />
+    <title>Plan — The Forever Tee</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="The Forever Tee storefront home"
+        ><img
+          class="wordmark"
+          src="assets/logo.svg"
+          alt="The Forever Tee"
+          width="239"
+          height="64"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a
+        ><a class="nav-link" href="styleguide.html">Style guide</a
+        ><a class="nav-link" href="research.html">Research</a
+        ><a class="nav-link" href="plan.html" aria-current="page">Plan</a>
+      </nav>
+      <span class="micro-label">PLAN-001</span>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="plan-title">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Plan / Benjamin
+          Odhiambo / 10 December 2026
+        </p>
+        <h1 id="plan-title">What to build next,<br />and how to tell.</h1>
+        <p class="hero-summary">
+          The decisions from my <a href="research.html">research</a>, turned
+          into user stories and checks.
+          <strong
+            >My choices and reasons are quoted; AI drafts are labeled.</strong
+          >
+          This is a plan; the demo checkout is not built yet.
+        </p>
+      </section>
+
+      <nav class="page-subnav wrap" aria-label="Plan sections">
+        <a class="section-link" href="#brief">01 Brief</a
+        ><a class="section-link" href="#designs">02 Designs and tools</a
+        ><a class="section-link" href="#stories">03 User stories</a
+        ><a class="section-link" href="#react">04 React idea</a
+        ><a class="section-link" href="#checks">05 Checks</a
+        ><a class="section-link" href="#reflection">06 Self-reflection</a>
+      </nav>
+
+      <section
+        id="brief"
+        class="guide-section wrap"
+        aria-labelledby="brief-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">01 / Brief</span>
+          <h2 id="brief-title">Who, what,<br />and how.</h2>
+          <p>Chosen from the research round.</p>
+        </div>
+        <div class="guide-content">
+          <div class="decision-grid">
+            <div>
+              <h3>Shopper</h3>
+              <p class="undecided">The young man</p>
+              <p>
+                College to early 20s, dressing for campus, a night out or a
+                party; “still at a point in their lives where they're trying to
+                define their identity.”
+              </p>
+            </div>
+            <div>
+              <h3>Promise</h3>
+              <p class="undecided">Timeless, any occasion</p>
+              <p>
+                “The timeless tee for any occasion.” Position: a clean base that
+                fits a range of real bodies, then you style it your way.
+              </p>
+            </div>
+            <div>
+              <h3>Look</h3>
+              <p class="undecided">Postmodern stage</p>
+              <p>
+                The tee at the center of a blue half-disc; classical italic for
+                “timeless,” bold poster type for identity.
+              </p>
+            </div>
+          </div>
+          <div class="voice-grid plan-gap">
+            <div>
+              <h3>Persuasion 1: reciprocity</h3>
+              <p>
+                A free styling idea for the shopper's chosen occasion, useful
+                whether or not he buys.
+              </p>
+            </div>
+            <div>
+              <h3>Persuasion 2: consistency</h3>
+              <p>
+                The next step follows his own choices: after size and occasion,
+                “Add it to your bag.” Nothing is preselected; no invented
+                reviews, scarcity or claims.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="designs"
+        class="guide-section wrap"
+        aria-labelledby="designs-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">02 / Designs and tools</span>
+          <h2 id="designs-title">Two designs,<br />one choice.</h2>
+          <p>Same shirt, headline, copy and button in both.</p>
+        </div>
+        <div class="guide-content">
+          <div class="voice-grid">
+            <div>
+              <h3>
+                <a href="explorations/modernist.html">A. Modernist</a>
+              </h3>
+              <p>
+                After Edward McKnight Kauffer's 1934 drawing (V&amp;A
+                E.3770-2004): simple black shapes on a tilted plane, one spiral,
+                one bold typeface. Sharp and dependable, but risks reading as
+                “basic.”
+              </p>
+            </div>
+            <div>
+              <h3>
+                <a href="explorations/postmodernist.html"
+                  >B. Postmodernist (chosen)</a
+                >
+              </h3>
+              <p>
+                After Martine Bedin's Super lamp (1981, V&amp;A M.1-2011). My
+                reason: “the tee in the center and everything else revolving
+                around it… the possibilities of what you can do with the tee are
+                endless but at the core you have a good base.”
+              </p>
+            </div>
+          </div>
+          <div class="research-callout">
+            <h3>Tools: plain HTML, CSS and JavaScript</h3>
+            <p>
+              My choice over rebuilding in React: “maintaining the current core
+              structure of the site ties more thematically to the brand.”
+            </p>
+            <p>
+              Practical notes (AI-added): it already works on GitHub Pages with
+              no build step, and the browser's <code>localStorage</code> can
+              keep the demo order without a server.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="stories"
+        class="guide-section wrap"
+        aria-labelledby="stories-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">03 / User stories</span>
+          <h2 id="stories-title">What he wants,<br />and the test.</h2>
+          <p>
+            AI-drafted, revised and approved by me. Story 2's order is my
+            revision.
+          </p>
+        </div>
+        <div class="guide-content">
+          <ol class="story-list">
+            <li>
+              <h3>Pick a size</h3>
+              <p class="story-line">
+                As a young man getting dressed for campus, I want to pick my
+                size and add the tee to my bag, so that I get the fit I want.
+              </p>
+              <p>
+                <strong>How I'll tell it works:</strong> choose M and press Add
+                to bag: the count becomes 1 and “Added: size M” appears. With no
+                size, a message shows and the count stays 0. Already built and
+                covered by the browser tests.
+              </p>
+            </li>
+            <li>
+              <h3>Styled for me</h3>
+              <p class="story-line">
+                As a young man who isn't sure how to style a plain tee, I want
+                to choose my size first and then where I'm wearing it, so that
+                the outfit idea feels tailored to me.
+              </p>
+              <p>
+                <strong>How I'll tell it works:</strong> choose L, then Party:
+                the tip appears labeled “Size L, for the party:” with “Add it to
+                your bag.” Nothing is preselected and the bag does not change
+                until Add to bag. Tips speak to size and occasion but make no
+                fit claims until real measurements and photos exist (issues
+                <a href="https://github.com/bao2190/IS117-Brand-Studio/issues/4"
+                  >#4</a
+                >
+                and
+                <a href="https://github.com/bao2190/IS117-Brand-Studio/issues/5"
+                  >#5</a
+                >).
+              </p>
+            </li>
+            <li>
+              <h3>Demo checkout</h3>
+              <p class="story-line">
+                As a shopper who is ready to buy, I want to check out and get an
+                order reference, so that I know my order went through, even if I
+                reload the page.
+              </p>
+              <p>
+                <strong>How JavaScript saves it:</strong> “Place demo order”
+                creates an order with a reference such as
+                <code>FT-20261210-4821</code>, the sizes and quantities, and the
+                total (tees × the $28 demo price). It is saved as JSON in the
+                browser's <code>localStorage</code>, which works on GitHub Pages
+                with no server.
+              </p>
+              <p>
+                <strong>How I'll find it after reloading:</strong> on page load,
+                the script reads <code>localStorage</code> and shows “Your last
+                demo order: FT-20261210-4821 · $56.”
+              </p>
+              <p>
+                <strong>How I'll tell it works:</strong> add an M and an L,
+                check out, and see a reference and $56; reload, and the same
+                reference and $56 are still shown.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="react"
+        class="guide-section wrap"
+        aria-labelledby="react-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">04 / React idea</span>
+          <h2 id="react-title">A small core<br />on purpose.</h2>
+          <p>One idea from the React documentary, applied to this site.</p>
+        </div>
+        <div class="guide-content">
+          <p class="type-body">
+            React's team kept its core API “small and unopinionated” and left
+            gaps for routing and state management, which Flux and later Dan
+            Abramov's Redux filled, growing a huge open-source ecosystem. The
+            Forever Tee works the same way as a brand: it is “deliberately
+            minimal to match the canvas role that the tee will be taking when
+            the user is constructing their outfit,” and the wearer fills the gap
+            with their own style.
+          </p>
+          <p class="guide-note">
+            On this site, a <strong>component</strong> is a reusable piece such
+            as the size picker; <strong>state</strong> is information that
+            changes, such as the selected size or the bag count.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="checks"
+        class="guide-section wrap"
+        aria-labelledby="checks-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">05 / Checks</span>
+          <h2 id="checks-title">How I'll<br />check it.</h2>
+          <p>Planned before any checkout code is written.</p>
+        </div>
+        <div class="guide-content">
+          <section
+            class="table-scroll"
+            aria-label="Planned checks table"
+            tabindex="0"
+          >
+            <table class="research-table">
+              <caption>
+                Planned checks for the demo checkout and stories
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Keyboard</th>
+                  <td>
+                    Using only Tab, arrow keys and Enter: choose a size and an
+                    occasion, add to the bag, place the demo order and reach the
+                    order reference, with focus always visible. Plus the
+                    existing automated keyboard test.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Phone</th>
+                  <td>
+                    In a 375px-wide view, from the top of the page to the order
+                    reference: nothing runs off the side, buttons are easy to
+                    tap, and the confirmation is visible near the button. Plus
+                    the existing narrow-screen test.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Private data</th>
+                  <td>
+                    The demo checkout asks for no name, address, email or card.
+                    <code>localStorage</code> keeps only sizes, quantities,
+                    total and reference, nothing leaves the browser, and a
+                    button lets the shopper clear the saved demo order. To
+                    confirm it, open the browser's developer tools (Application
+                    → Local Storage) and check that the saved order holds
+                    nothing else (added after the self-reflection).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Measure</th>
+                  <td>
+                    Visitors who only browse versus visitors who use the size
+                    and occasion features (an interaction rate), using Fathom
+                    Analytics page views and custom events. Fathom uses no
+                    cookies, so no consent banner is needed; it is a paid tool,
+                    so this is a plan only.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <p class="guide-note">
+            The keyboard, phone and private-data checks were drafted with AI
+            from the site's existing tests; the measure and tool are my choice.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="reflection"
+        class="guide-section wrap"
+        aria-labelledby="reflection-title"
+      >
+        <div class="section-heading">
+          <span class="section-number">06 / Self-reflection</span>
+          <h2 id="reflection-title">Explaining it<br />back.</h2>
+          <p>
+            Working solo, a self-reflection replaces the classmate step, as
+            allowed by the instructor.
+          </p>
+        </div>
+        <div class="guide-content">
+          <section
+            class="table-scroll"
+            aria-label="Self-reflection table"
+            tabindex="0"
+          >
+            <table class="research-table">
+              <caption>
+                Self-reflection on Story 3, demo checkout
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">What he wants</th>
+                  <td>
+                    “The shopper wants an order reference, so that they know the
+                    order went through, even if they reload the page.”
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">How I'd test it</th>
+                  <td>
+                    Check “whether pressing ‘Place demo order’ creates an order
+                    with a reference, the items and sizes, and the total.” Then,
+                    after reloading, check that the page reads
+                    <code>localStorage</code> and shows the same reference and
+                    total, like “Your last demo order: FT-20261210-4821 · $56.”
+                    (The reload step was added after a prompt.)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">What I'd clarify</th>
+                  <td>
+                    “By using privacy respecting tools like Fathom Analytics I'd
+                    be able to confirm that no unnecessary information is being
+                    taken.” Correction (AI): Fathom never sees the saved order,
+                    so it can't confirm this for the checkout.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Plan revised</th>
+                  <td>
+                    The private-data check now includes opening the browser's
+                    developer tools (Application → Local Storage) to confirm the
+                    saved order holds only sizes, quantities, total and
+                    reference. Fathom stays in the plan for measuring
+                    interaction, not for checking the checkout's privacy.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        The Forever Tee <span class="footer-separator"> / </span> IS117 Brand
+        Studio demo
+      </p>
+      <p class="footer-tagline">A fictional storefront. No real orders.</p>
+      <a href="index.html">Storefront</a>
+      <a href="studio.html">IS117 class project</a>
+    </footer>
+  </body>
+</html>

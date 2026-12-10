@@ -1257,6 +1257,34 @@ legend {
   margin-top: 0.5rem;
 }
 
+/* Plan page */
+.plan-gap {
+  margin-top: 2rem;
+}
+
+.story-list {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.story-list > li + li {
+  margin-top: 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.story-list p {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.story-line {
+  font-family: var(--font-serif);
+  font-size: 1.3rem !important;
+  font-style: italic;
+  line-height: 1.35;
+}
+
 @media (width >= 1600px) {
   .product-section {
     gap: 8rem;
