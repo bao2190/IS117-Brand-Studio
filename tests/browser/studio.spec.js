@@ -16,6 +16,9 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   page,
 }) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Empty demo bag", exact: true }),
+  ).toBeHidden();
   await page.locator('input[name="size"][value="M"]').check();
   await page.getByRole("button", { name: "Add to bag", exact: true }).click();
   await expect(page.locator("#bag-count")).toHaveText("1");
@@ -31,6 +34,9 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
     .getByRole("button", { name: "Empty demo bag", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("0");
+  await expect(
+    page.getByRole("button", { name: "Empty demo bag", exact: true }),
+  ).toBeHidden();
   await page.reload();
   await expect(page.locator("#bag-count")).toHaveText("0");
 });
@@ -69,7 +75,12 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
-for (const route of ["/", "/styleguide.html", "/studio.html"]) {
+for (const route of [
+  "/",
+  "/styleguide.html",
+  "/research.html",
+  "/studio.html",
+]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {

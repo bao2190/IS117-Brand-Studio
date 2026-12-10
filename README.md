@@ -1,6 +1,6 @@
 # IS117 Brand Studio
 
-> **Status (Benjamin Odhiambo's copy):** `BRAND-001` built on branch `brand-001`: **The Forever Tee**, "The timeless tee for any occasion." Branded storefront, live style guide, two hero explorations in `public/explorations/`, and an occasion picker. `npm run check` passes. Decisions are in [SPEC.md](SPEC.md) and the reviewed learning record is in [LEARNING.md](LEARNING.md). Not yet merged or published.
+> **Status (Benjamin Odhiambo's copy):** `BRAND-001` complete: **The Forever Tee**, "The timeless tee for any occasion." Branded storefront, live style guide, two hero explorations in `public/explorations/`, and an occasion picker. `npm run check` passes. Merged into `main` through [PR #2](https://github.com/bao2190/IS117-Brand-Studio/pull/2). Live site: [https://bao2190.github.io/IS117-Brand-Studio/](https://bao2190.github.io/IS117-Brand-Studio/). Decisions are in [SPEC.md](SPEC.md) and the reviewed learning record is in [LEARNING.md](LEARNING.md). `RESEARCH-001` in progress on branch `research-001`: research page at `public/research.html` (self-review issues #4–#7).
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
