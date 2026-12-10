@@ -16,6 +16,8 @@
   const renderBag = () => {
     bagCount.textContent = String(bag.length);
     clearBag.disabled = bag.length === 0;
+    // Hidden while empty instead of faded, so it is never shown hard to read.
+    clearBag.hidden = bag.length === 0;
     bagItems.replaceChildren();
     sizes.forEach((size) => {
       const quantity = bag.filter((item) => item === size).length;
