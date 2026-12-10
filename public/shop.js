@@ -173,6 +173,33 @@
     return quantity >= 1 && quantity <= product.maxQuantity ? quantity : null;
   };
 
+  // − / + buttons (IMPROVE-001, issue #13): clearer than number-box arrows.
+  const stepButtons = [...form.querySelectorAll(".stepper-button")];
+  const updateSteppers = () => {
+    const current = readQuantity();
+    stepButtons.forEach((button) => {
+      const step = Number(button.dataset.step);
+      button.disabled =
+        current !== null &&
+        ((step < 0 && current <= 1) ||
+          (step > 0 && current >= product.maxQuantity));
+    });
+  };
+  stepButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const typed = Number.parseInt(quantityInput.value, 10);
+      const current = Number.isNaN(typed) ? 1 : typed;
+      const next = Math.min(
+        product.maxQuantity,
+        Math.max(1, current + Number(button.dataset.step)),
+      );
+      quantityInput.value = String(next);
+      showQuantityError(false);
+      updateSteppers();
+      if (button.disabled) quantityInput.focus();
+    });
+  });
+
   const showQuantityError = (show) => {
     quantityError.hidden = !show;
     if (show) quantityInput.setAttribute("aria-invalid", "true");
@@ -222,6 +249,7 @@
 
   quantityInput.addEventListener("input", () => {
     if (readQuantity() !== null) showQuantityError(false);
+    updateSteppers();
   });
 
   // In Version A the occasion picker sits outside the product form.
@@ -301,4 +329,5 @@
 
   renderBag();
   renderOrders();
+  updateSteppers();
 })();

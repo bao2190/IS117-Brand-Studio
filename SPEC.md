@@ -9,7 +9,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Stage: Kept — `BRAND-001` merged into `main` (PR #2, merge commit 54a905f, 2026-12-10).
 - Current feature: `BRAND-001` — first branded storefront and live style guide.
 - Status: Complete. Issue [#1](https://github.com/bao2190/IS117-Brand-Studio/issues/1) closed by [PR #2](https://github.com/bao2190/IS117-Brand-Studio/pull/2). Published 2026-12-10: [https://bao2190.github.io/IS117-Brand-Studio/](https://bao2190.github.io/IS117-Brand-Studio/) (verified loading).
-- Next small decision: `BUILD-001` in progress (see below). RESEARCH-001 merged via PR #8; PLAN-001 merged via PR #10.
+- Next small decision: `IMPROVE-001` in progress (see below). RESEARCH-001 (PR #8), PLAN-001 (PR #10) and BUILD-001 (PR #12) are merged.
 
 ## Product boundary
 
@@ -131,6 +131,18 @@ Write a short result and link only evidence that exists. A passing browser check
 | Checks               | Learner-run `npm run check` (2026-12-10): format and lint pass, 7/7 server, 28/28 Playwright (quantity/total, 4 invalid quantities, bad email, reload persistence in A and B, no name/email saved, B tailored tip, keyboard incl. quantity, axe and 375px on all 7 pages). The keyboard test was updated for the new Quantity field |
 | Tester               | AI-simulated walk-through at 375px (labeled; not a real or uncoached person). Hesitations: A, occasion box before the sizes; B, the optional occasion box between quantity and Add to bag; both, checkout off screen after adding                                                                                                   |
 | Launch choice        | Version B. Learner: "it aligns stronger with the personal tailor method by having size come sooner"                                                                                                                                                                                                                                 |
+
+## IMPROVE-001 — real peer test, quantity fix and retry
+
+**Scope:** the course's Improve assignment. Peer issue [#13](https://github.com/bao2190/IS117-Brand-Studio/issues/13) (opened by the learner on the classmate's behalf; classmate unnamed); branch `improve-001`; page `public/improve.html`.
+
+| Item                                                      | Agreement or evidence                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Version tested                                            | B (launch choice)                                                                                                                                                                                                                                                        |
+| First try (real classmate, uncoached, relayed by learner) | Explained the offer, picked size and quantity, placed a demo order, found it after reloading. Hesitated at quantity: thought the down arrow would increase the count up to 10. Suggested plus and minus symbols                                                          |
+| Fix                                                       | Number-box arrows replaced with − / + buttons in both versions (shared `shop.js`); limits 1–10, buttons disabled at the limits, typing and error messages kept, accessible names "Decrease quantity" / "Increase quantity"                                               |
+| Retry (same classmate, relayed by learner)                | Whole task again with no pauses; the saved reference and total matched after reloading (values not recorded)                                                                                                                                                             |
+| Checks                                                    | Learner-run `npm run check` (2026-12-10): format and lint pass, 7/7 server, 32/32 Playwright, including the new − / + test on A and B, the keyboard order (size → number → + → Add), and axe and 375px on all 8 pages. AI 375px screenshot check of the stepper and menu |
 
 ## Later
 

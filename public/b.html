@@ -32,6 +32,7 @@
         <a class="nav-link" href="research.html">Research</a>
         <a class="nav-link" href="plan.html">Plan</a>
         <a class="nav-link" href="build.html">Build</a>
+        <a class="nav-link" href="improve.html">Improve</a>
       </nav>
       <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
         >Demo bag <span id="bag-count" class="bag-count">0</span></a
@@ -105,19 +106,40 @@
             </fieldset>
             <div class="quantity-field">
               <label class="field-label" for="quantity">Quantity</label>
-              <input
-                class="text-input"
-                id="quantity"
-                name="quantity"
-                type="number"
-                inputmode="numeric"
-                min="1"
-                max="10"
-                step="1"
-                value="1"
-                aria-describedby="quantity-help quantity-error"
-              />
-              <p id="quantity-help" class="field-help">From 1 to 10.</p>
+              <div class="quantity-stepper">
+                <button
+                  class="stepper-button"
+                  type="button"
+                  data-step="-1"
+                  aria-label="Decrease quantity"
+                  aria-controls="quantity"
+                  disabled
+                >
+                  −
+                </button>
+                <input
+                  class="text-input"
+                  id="quantity"
+                  name="quantity"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  value="1"
+                  aria-describedby="quantity-help quantity-error"
+                />
+                <button
+                  class="stepper-button"
+                  type="button"
+                  data-step="1"
+                  aria-label="Increase quantity"
+                  aria-controls="quantity"
+                >
+                  +
+                </button>
+              </div>
+              <p id="quantity-help" class="field-help">
+                Use − and + or type a number from 1 to 10.
+              </p>
               <p id="quantity-error" class="field-error" role="alert" hidden>
                 Choose a whole number from 1 to 10.
               </p>
